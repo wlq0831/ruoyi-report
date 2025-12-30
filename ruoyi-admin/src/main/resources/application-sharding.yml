@@ -1,0 +1,23 @@
+    shardingsphere:
+        props:
+            sql:
+                show: true
+        datasource:
+            names: master,slave   #对应下面主从库
+            master:
+                type: com.zaxxer.hikari.HikariDataSource
+                driver-class-name: com.mysql.jdbc.Driver
+                url: jdbc:mysql://localhost:3306/ry-wlq?characterEncoding=utf8&serverTimezone=Asia/Shanghai
+                username: root
+                password: root
+            slave:
+                type: com.zaxxer.hikari.HikariDataSource
+                driver-class-name: com.mysql.jdbc.Driver
+                url: jdbc:mysql://localhost:3306/ry-wlq2?characterEncoding=utf8&serverTimezone=Asia/Shanghai
+                username: root
+                password: root
+        masterslave:
+            load-balance-algorithm-type: round_robin  #负载 轮询，当你有多个从库或者主库时
+            name: ms
+            master-data-source-name: master           #设置主库
+            slave-data-source-names: slave            #设置从库

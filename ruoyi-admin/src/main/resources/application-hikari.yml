@@ -1,0 +1,40 @@
+# 数据源配置
+spring:
+
+    datasource:
+#        shardingsphere:
+#            configLocation: application-sharding.yml
+        type: com.zaxxer.hikari.HikariDataSource
+        dynamic:
+            #主要数据库，如果不单独配置，就选择默认的，名字自定义，一般是叫 master
+            primary: master
+            # 是否使用p6spy输出，默认不输出
+            p6spy: false
+            # 是否启用严格模式,默认不启动. 严格模式下未匹配到数据源直接报错
+            strict: true
+            datasource:
+                master:
+                    driverClassName: com.mysql.cj.jdbc.Driver
+                    url: jdbc:mysql://localhost:3306/ry-wlq?characterEncoding=utf8&serverTimezone=Asia/Shanghai
+                    username: root
+                    password: root
+                    type: ${spring.datasource.type}
+                slave:
+                    lazy: true
+                    driverClassName: com.mysql.cj.jdbc.Driver
+                    url: jdbc:mysql://localhost:3306/ry-wlq2?characterEncoding=utf8&serverTimezone=Asia/Shanghai
+                    username: root
+                    password: root
+        hikari:
+            #获取连接等待超时时间
+            connection-timeout: 60000
+            #空闲连接存活最大时间，默认10分钟
+            idle-timeout: 600000
+            #最长连接时间，0表示无限时间，默认30分钟
+            max-lifetime: 30000
+            #最大连接池数量
+            maximum-pool-size: 20
+            #最小连接池数量
+            minimum-idle: 10
+            #连接测试query(配置检测连接是否有效)
+            connection-test-query: select 1

@@ -1,0 +1,26 @@
+package ${packageName}.service;
+
+import ${packageName}.domain.${ClassName};
+#if($table.crud || $table.sub)
+import com.ruoyi.common.core.page.TableDataInfo;
+import com.ruoyi.common.core.domain.PageQuery;
+#end
+import com.baomidou.mybatisplus.extension.service.IService;
+import java.util.Collection;
+import java.util.List;
+
+/**
+ * ${functionName}Service接口
+ *
+ * @author ${author}
+ * @date ${datetime}
+ */
+public interface I${ClassName}Service extends IService<${ClassName}>
+{
+#if($table.crud || $table.sub)
+    /**
+     * 查询${functionName}列表
+     */
+    TableDataInfo<${ClassName}> selectPageList(${ClassName} bo, PageQuery pageQuery);
+#end
+}
